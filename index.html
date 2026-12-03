@@ -3,340 +3,385 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>المنظومة الرقمية الموحّدة | تقرير مجلس الإدارة</title>
+<title>لجنة IT المركزية | تقرير الأثر المؤسسي</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap');
-
 :root{
-  --blue:#014976;
-  --deep:#012f4d;
-  --orange:#FBAE42;
-  --cream:#F4F3EF;
-  --ink:#0b2436;
-  --muted:#617585;
-  --line:rgba(1,73,118,.14);
+  --blue:#014976;--deep:#012f4d;--orange:#FBAE42;--cream:#F4F3EF;
+  --ink:#0b2436;--muted:#617585;--line:rgba(1,73,118,.14);
   --shadow:0 26px 64px -34px rgba(1,47,77,.5);
-  --display:'Amiri',serif;
-  --body:'IBM Plex Sans Arabic',sans-serif;
-  --num:'Fraunces',Georgia,serif;
-  --pad:clamp(20px,4vw,64px);
+  --display:'Amiri',serif;--body:'IBM Plex Sans Arabic',sans-serif;--num:'Fraunces',Georgia,serif;
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--cream);color:var(--ink);
-  font-family:var(--body);font-weight:400;line-height:1.85;
-  -webkit-font-smoothing:antialiased;
-}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);line-height:1.85;-webkit-font-smoothing:antialiased}
 .wrap{width:min(1200px,92%);margin-inline:auto}
 .num{font-family:var(--num);direction:ltr;unicode-bidi:isolate;font-weight:700;font-variant-numeric:tabular-nums}
 
-/* ---------- HERO ---------- */
-.hero{
-  position:relative;overflow:hidden;color:#fff;
-  background:
-    radial-gradient(860px 480px at 90% -12%,rgba(251,174,66,.2),transparent 62%),
-    radial-gradient(620px 520px at -6% 118%,rgba(255,255,255,.08),transparent 60%),
-    linear-gradient(128deg,var(--deep),var(--blue) 64%);
-  padding-block:clamp(64px,9vw,116px) clamp(48px,7vw,88px);
-}
-.hero::after{
-  content:"";position:absolute;left:-7%;bottom:-190px;width:560px;height:560px;
-  border:1px solid rgba(255,255,255,.08);border-radius:50%;
-  box-shadow:0 0 0 74px rgba(255,255,255,.022),0 0 0 150px rgba(255,255,255,.014);
-}
-.hero-inner{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(32px,6vw,90px);align-items:end;position:relative;z-index:2}
-.kicker{
-  display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;font-weight:600;
-  color:var(--orange);border:1px solid rgba(251,174,66,.42);padding:7px 15px;border-radius:2px;
-}
+/* NAV */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(1,47,77,.96);border-bottom:1px solid rgba(251,174,66,.25);backdrop-filter:blur(8px)}
+.topnav .wrap{display:flex;align-items:center;gap:18px;min-height:52px;flex-wrap:wrap;padding-block:6px}
+.topnav .brand{font-family:var(--display);font-size:1rem;color:#fff;white-space:nowrap}
+.topnav .brand b{color:var(--orange)}
+.topnav nav{display:flex;gap:14px;flex-wrap:wrap;margin-inline-start:auto}
+.topnav nav a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.78rem;border-bottom:1px solid transparent;padding-bottom:2px}
+.topnav nav a:hover{color:var(--orange);border-color:var(--orange)}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;padding-block:clamp(58px,8vw,104px) clamp(46px,6vw,80px);
+ background:radial-gradient(860px 480px at 90% -12%,rgba(251,174,66,.2),transparent 62%),radial-gradient(620px 520px at -6% 118%,rgba(255,255,255,.08),transparent 60%),linear-gradient(128deg,var(--deep),var(--blue) 64%)}
+.hero::after{content:"";position:absolute;left:-7%;bottom:-190px;width:560px;height:560px;border:1px solid rgba(255,255,255,.08);border-radius:50%;box-shadow:0 0 0 74px rgba(255,255,255,.022),0 0 0 150px rgba(255,255,255,.014)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.16em;font-weight:600;color:var(--orange);border:1px solid rgba(251,174,66,.42);padding:7px 15px;border-radius:2px}
 .kicker i{width:7px;height:7px;background:var(--orange);border-radius:50%}
-.hero h1{
-  font-family:var(--display);font-weight:700;line-height:1.1;letter-spacing:-.01em;
-  font-size:clamp(2.5rem,5.6vw,5rem);margin:24px 0 16px;
-}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.6vw,4rem);line-height:1.16;margin:22px 0 18px;max-width:1000px}
 .hero h1 em{font-style:normal;color:var(--orange)}
-.hero .lead{font-size:clamp(1rem,1.5vw,1.2rem);font-weight:300;color:rgba(255,255,255,.78);margin:0;max-width:720px}
-.hero-stats{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.2)}
-.hero-stat{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}
-.hero-stat .n{font-size:clamp(1.9rem,3.4vw,2.9rem);color:var(--orange);line-height:1}
-.hero-stat .l{font-size:.88rem;color:rgba(255,255,255,.7)}
-.print-btn{
-  position:absolute;top:26px;left:4%;z-index:4;background:rgba(255,255,255,.07);
-  color:#fff;border:1px solid rgba(255,255,255,.24);padding:8px 15px;
-  font-family:var(--body);font-size:.8rem;cursor:pointer;border-radius:2px;
-}
+.hero .lead{font-size:clamp(1rem,1.5vw,1.25rem);font-weight:300;color:rgba(255,255,255,.8);margin:0;max-width:860px}
+.hero .lead b{color:var(--orange);font-weight:600}
+.print-btn{position:absolute;top:18px;left:4%;z-index:4;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.24);padding:8px 15px;font-family:var(--body);font-size:.8rem;cursor:pointer;border-radius:2px}
 .print-btn:hover{background:rgba(251,174,66,.18)}
 
-/* ---------- SECTION SYSTEM ---------- */
-section.block{padding-block:clamp(50px,7vw,88px)}
+/* SECTIONS */
+section.block{padding-block:clamp(48px,7vw,84px)}
 section.tint{background:rgba(255,255,255,.5)}
-.sec-head{display:grid;grid-template-columns:64px 1fr;gap:clamp(12px,2vw,28px);align-items:start;margin-bottom:34px}
+.sec-head{display:grid;grid-template-columns:64px 1fr;gap:clamp(12px,2vw,28px);align-items:start;margin-bottom:30px}
 .sec-no{font-family:var(--num);font-size:2.9rem;font-weight:800;color:var(--orange);line-height:.9;direction:ltr}
-.sec-head h2{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.25;margin:0}
-.sec-head p{margin:5px 0 0;color:var(--muted);font-size:.93rem}
-.eyebrow{font-size:.74rem;letter-spacing:.14em;color:var(--orange);font-weight:700;margin-bottom:8px}
+.sec-head h2{font-family:var(--display);font-size:clamp(1.5rem,2.9vw,2.3rem);line-height:1.28;margin:0}
+.sec-head p{margin:5px 0 0;color:var(--muted);font-size:.92rem}
+.eyebrow{font-size:.73rem;letter-spacing:.14em;color:var(--orange);font-weight:700;margin-bottom:7px}
 
-/* ---------- TABLES ---------- */
-.panel{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-thead th{background:var(--blue);color:#fff;text-align:right;font-weight:600;padding:14px var(--pad);font-size:.83rem;letter-spacing:.02em}
-tbody td{padding:13px var(--pad);border-bottom:1px solid var(--line);vertical-align:middle}
+/* EXEC SUMMARY */
+.exec{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.exec-card{background:#fff;border:1px solid var(--line);padding:26px 28px;position:relative;box-shadow:var(--shadow)}
+.exec-card::before{content:"";position:absolute;top:0;inset-inline-start:0;width:64px;height:4px;background:var(--orange)}
+.exec-card .lab{font-family:var(--num);direction:ltr;font-size:.8rem;color:var(--orange);font-weight:700}
+.exec-card h3{font-family:var(--display);font-size:1.5rem;margin:6px 0 14px;color:var(--blue)}
+.exec-card ul{margin:0;padding-inline-start:20px}
+.exec-card li{font-size:.9rem;margin-bottom:8px;color:#344e61;line-height:1.8}
+.exec-card li::marker{color:var(--orange)}
+
+/* KPI STRIP */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(1,73,118,.12);border:1px solid var(--line)}
+.kpi{background:#fff;padding:22px 20px}
+.kpi .n{font-family:var(--num);font-size:clamp(1.9rem,3.2vw,2.9rem);font-weight:800;color:var(--blue);line-height:1;direction:ltr}
+.kpi .t{font-size:.86rem;color:var(--ink);font-weight:600;margin-top:8px}
+.kpi .s{font-size:.78rem;color:var(--muted);margin-top:3px;line-height:1.7}
+
+/* ROLE GRID */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.role{background:var(--deep);color:#fff;padding:20px 22px;border-bottom:3px solid var(--orange)}
+.role:nth-child(even){background:var(--blue)}
+.role .en{font-family:var(--num);direction:ltr;font-size:.72rem;color:var(--orange);letter-spacing:.03em}
+.role h4{margin:6px 0 6px;font-size:1rem}
+.role p{margin:0;font-size:.82rem;color:rgba(255,255,255,.75);line-height:1.75}
+.role b{color:var(--orange);font-weight:600}
+
+/* TABLE */
+.panel{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:680px}
+thead th{background:var(--blue);color:#fff;text-align:right;font-weight:600;padding:13px 18px;font-size:.82rem}
+tbody td{padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:rgba(251,174,66,.06)}
-tbody tr.lead-row{background:rgba(1,73,118,.055)}
-tbody tr.lead-row td{font-weight:700}
-td.n{text-align:right}
-.num.value{font-size:1.18rem;color:var(--blue)}
-.bar{height:6px;background:rgba(1,73,118,.1);border-radius:3px;overflow:hidden;width:100%;min-width:80px}
-.bar span{display:block;height:100%;background:var(--orange);border-radius:3px}
+tbody td:first-child{font-weight:700;color:var(--blue)}
 
-/* ---------- AXIS GRID ---------- */
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
-.card{background:#fff;border:1px solid var(--line);padding:24px 26px;position:relative;box-shadow:0 14px 36px -30px rgba(1,47,77,.5)}
-.card::before{content:"";position:absolute;inset-inline-start:0;top:0;width:52px;height:3px;background:var(--orange)}
-.g7{grid-column:span 7}.g5{grid-column:span 5}.g4{grid-column:span 4}.g6{grid-column:span 6}
-.card .fig{font-family:var(--num);direction:ltr;color:var(--orange);font-size:clamp(.8rem,1.05vw,.98rem);font-weight:700;display:block;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card h3{font-family:var(--display);font-size:1.3rem;margin:0 0 8px;color:var(--blue)}
-.card p{margin:0;font-size:.89rem;color:#344e61;line-height:1.9}
+/* RELATION MAP */
+.relmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.relcore{grid-column:1/-1;background:var(--blue);color:#fff;text-align:center;padding:20px;border:1px solid var(--orange)}
+.relcore b{font-family:var(--display);font-size:1.5rem;color:var(--orange);display:block}
+.relcore span{font-size:.82rem;color:rgba(255,255,255,.75)}
+.rel-node{background:#fff;border:1px solid var(--line);border-top:3px solid var(--orange);padding:14px 16px;font-size:.84rem;position:relative}
+.rel-node::before{content:"";position:absolute;inset-inline-start:50%;top:-12px;height:12px;border-left:1px dashed var(--orange)}
+.rel-node b{display:block;color:var(--blue);margin-bottom:4px}
 
-/* ---------- SIGNALS ---------- */
-.signals{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.signal{background:var(--blue);color:#fff;padding:26px 26px 22px;border-bottom:3px solid var(--orange)}
-.signal:nth-child(even){background:var(--deep)}
-.signal .n{font-family:var(--num);font-size:2.15rem;font-weight:800;color:var(--orange);line-height:1}
-.signal h4{margin:10px 0 5px;font-size:1rem}
-.signal p{margin:0;font-size:.86rem;color:rgba(255,255,255,.74);line-height:1.8}
+/* SHARED */
+.shared{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sh{background:#fff;border:1px solid var(--line);padding:22px 24px;border-inline-start:4px solid var(--orange)}
+.sh h4{margin:0 0 8px;font-family:var(--display);font-size:1.2rem;color:var(--blue)}
+.sh .who{font-size:.8rem;color:var(--orange);font-weight:700;margin-bottom:8px}
+.sh p{margin:0;font-size:.86rem;color:#344e61}
 
-/* ---------- PROJECT INVENTORY ---------- */
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.proj{background:#fff;border:1px solid var(--line);padding:18px 20px;position:relative;box-shadow:0 12px 30px -26px rgba(1,47,77,.5)}
-.proj::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--orange)}
-.proj .idx{font-family:var(--num);direction:ltr;font-size:.76rem;color:var(--blue);opacity:.55;font-weight:700}
-.proj h4{font-size:.97rem;margin:4px 0 7px;color:var(--blue);line-height:1.5}
-.proj p{font-size:.82rem;color:#3b5568;margin:0 0 11px;line-height:1.75}
-.proj a{font-size:.76rem;color:var(--orange);text-decoration:none;font-weight:600;border-bottom:1px solid rgba(251,174,66,.45)}
-.proj a{display:none}
-.proj a:hover{color:var(--blue)}
-.group-label{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:20px 0 2px;font-family:var(--display);font-size:1.25rem;color:var(--blue)}
+/* PORTFOLIO */
+.group-label{grid-column:1/-1;font-family:var(--display);font-size:1.4rem;color:var(--blue);margin:22px 0 4px;display:flex;align-items:center;gap:14px}
 .group-label::after{content:"";height:1px;background:var(--line);flex:1}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.pcard{background:#fff;border:1px solid var(--line);padding:20px 22px;position:relative;box-shadow:0 12px 30px -26px rgba(1,47,77,.5)}
+.pcard::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--orange)}
+.pcard .pn{font-family:var(--num);direction:ltr;font-size:.74rem;color:var(--orange);font-weight:700}
+.pcard h4{font-size:1rem;margin:4px 0 8px;color:var(--blue);line-height:1.5}
+.pcard .fn{margin:0 0 12px;font-size:.86rem;color:#344e61}
+.pcard dl{margin:0;font-size:.8rem}
+.pcard dt{font-weight:700;color:var(--blue);margin-top:6px}
+.pcard dd{margin:0;color:#536b7c;line-height:1.7}
+.pcard a{display:none}
 
-/* ---------- EXECUTIVE SUMMARY ---------- */
-.summary{background:var(--deep);color:#fff;position:relative;overflow:hidden}
-.summary::before{
-  content:"";position:absolute;inset-inline-end:-60px;top:-70px;width:320px;height:320px;
-  border:1px solid rgba(251,174,66,.18);border-radius:50%;box-shadow:0 0 0 50px rgba(251,174,66,.035)
-}
-.summary .wrap{position:relative;z-index:2}
-.summary .sec-head h2{color:#fff}.summary .sec-head p{color:rgba(255,255,255,.6)}
-.lede{font-family:var(--display);font-size:clamp(1.2rem,2.2vw,1.75rem);line-height:1.8;max-width:920px;margin:0 0 28px}
-.lede b{color:var(--orange);font-weight:700}
-.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);margin-top:34px}
-.outcome{background:var(--deep);padding:22px 24px}
-.outcome h4{margin:0 0 6px;font-size:.98rem;color:var(--orange)}
-.outcome p{margin:0;font-size:.86rem;color:rgba(255,255,255,.72)}
+/* TIMELINE */
+.timeline{position:relative;padding-inline-start:26px}
+.timeline::before{content:"";position:absolute;inset-inline-start:6px;top:6px;bottom:6px;width:2px;background:rgba(1,73,118,.18)}
+.tl{position:relative;padding:0 0 22px 10px}
+.tl::before{content:"";position:absolute;inset-inline-start:-25px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--orange);border:3px solid var(--cream)}
+.tl b{display:block;color:var(--blue);font-family:var(--display);font-size:1.12rem}
+.tl span{font-size:.86rem;color:#3b5568;display:block;margin-top:4px}
 
-footer{background:var(--deep);color:rgba(255,255,255,.62);padding-block:34px 46px;border-top:1px solid rgba(255,255,255,.1)}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:.85rem}
-footer strong{color:#fff;font-weight:600}
+/* STORIES */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.story{background:var(--blue);color:#fff;padding:24px;border-bottom:3px solid var(--orange)}
+.story:nth-child(even){background:var(--deep)}
+.story .n{font-family:var(--num);font-size:2.1rem;font-weight:800;color:var(--orange);line-height:1}
+.story h4{margin:8px 0 6px;font-size:1rem}
+.story p{margin:0;font-size:.84rem;color:rgba(255,255,255,.75)}
 
-/* ---------- MOTION ---------- */
-.rv{opacity:0;transform:translateY(20px);animation:rise .75s cubic-bezier(.2,.7,.2,1) forwards}
-.d1{animation-delay:.08s}.d2{animation-delay:.17s}.d3{animation-delay:.26s}.d4{animation-delay:.36s}.d5{animation-delay:.46s}
+/* CLOSING */
+.closing{background:var(--deep);color:#fff;position:relative;overflow:hidden}
+.closing::before{content:"";position:absolute;inset-inline-end:-60px;top:-70px;width:320px;height:320px;border:1px solid rgba(251,174,66,.18);border-radius:50%;box-shadow:0 0 0 50px rgba(251,174,66,.035)}
+.closing .wrap{position:relative;z-index:2}
+.closing .sec-head h2{color:#fff}.closing .sec-head p{color:rgba(255,255,255,.6)}
+.lede{font-family:var(--display);font-size:clamp(1.15rem,2.1vw,1.65rem);line-height:1.85;max-width:940px;margin:0}
+.lede b{color:var(--orange)}
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);margin-top:32px}
+.outcome{background:var(--deep);padding:20px 22px}
+.outcome h4{margin:0 0 5px;font-size:.95rem;color:var(--orange)}
+.outcome p{margin:0;font-size:.84rem;color:rgba(255,255,255,.72)}
+footer{background:var(--deep);color:rgba(255,255,255,.62);padding-block:30px 42px;border-top:1px solid rgba(255,255,255,.1)}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:.84rem}
+footer strong{color:#fff}
+
+.rv{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.08s}.d2{animation-delay:.17s}.d3{animation-delay:.26s}.d4{animation-delay:.36s}
 @keyframes rise{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;animation:none}}
-
-@media(max-width:900px){
-  .hero-inner{grid-template-columns:1fr}
-  .signals{grid-template-columns:repeat(2,1fr)}
-  .outcomes{grid-template-columns:1fr}
-  .g7,.g5,.g4,.g6{grid-column:span 12}
-  .card .fig{white-space:normal;overflow:visible}
-  .projects{grid-template-columns:repeat(2,1fr)}
+@media(max-width:980px){
+ .exec,.shared,.pgrid{grid-template-columns:1fr}
+ .roles,.relmap,.kpis,.stories{grid-template-columns:repeat(2,1fr)}
+ .topnav nav{display:none}
 }
 @media(max-width:620px){
-  .projects{grid-template-columns:1fr}
-}
-@media(max-width:620px){
-  .signals{grid-template-columns:1fr}
-  .sec-head{grid-template-columns:44px 1fr}
-  .sec-no{font-size:2rem}
+ .roles,.relmap,.kpis,.stories{grid-template-columns:1fr}
+ .sec-head{grid-template-columns:42px 1fr}.sec-no{font-size:2rem}
 }
 @media print{
-  body{background:#fff}
-  body::before,.print-btn{display:none}
-  .hero{background:var(--blue)!important}
-  section,.card,.panel{break-inside:avoid}
-  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}.topnav,.print-btn{display:none}
+ .hero,.closing,.story,.role{background:var(--blue)!important}
+ section,.pcard,.exec-card,.sh,.tl{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
 
+<div class="topnav"><div class="wrap">
+  <div class="brand">لجنة IT المركزية — <b>تقرير الأثر المؤسسي</b></div>
+  <nav>
+    <a href="#summary">الملخص التنفيذي</a><a href="#role">دور اللجنة</a><a href="#reach">اتساع الأثر</a>
+    <a href="#portfolio">المشروعات</a><a href="#journey">التطور</a><a href="#end">الخلاصة</a>
+  </nav>
+</div></div>
+
 <header class="hero">
   <button class="print-btn" onclick="window.print()">طباعة / حفظ PDF</button>
-  <div class="wrap hero-inner">
-    <div class="rv">
-      <div class="kicker"><i></i> تقرير مجلس الإدارة · المنظومة الرقمية الموحّدة</div>
-      <h1>منظومة واحدة.<br><em>89</em> استمارة.<br><em>339,608</em> تسجيل.</h1>
-      <p class="lead">منظومة رقمية تُشغّل رحلة المتطوع كاملة: جذب واستقبال، ضبط وتسكين، تدريب وأنشطة، فعاليات ودعم، وبيانات تُضع بين يدي القيادة.</p>
-    </div>
-    <div class="hero-stats rv d2">
-      <div class="hero-stat"><span class="n">89</span><span class="l">استمارة في المنظومة</span></div>
-      <div class="hero-stat"><span class="n">339,608</span><span class="l">تسجيل موثّق</span></div>
-      <div class="hero-stat"><span class="n">1,998</span><span class="l">تعديل وتطوير مستمر</span></div>
-    </div>
+  <div class="wrap">
+    <div class="kicker rv"><i></i> تقرير الأثر المؤسسي · مجلس الإدارة</div>
+    <h1 class="rv d1">لجنة IT المركزية | من بناء الأدوات إلى تشغيل المنظومة الرقمية للمؤسسة</h1>
+    <p class="lead rv d2">لم تكن اللجنة جهة تقدّم دعماً تقنياً عند الطلب، بل <b>بنية تمكينية</b> تربط الإدارات واللجان والفرق، وتحوّل احتياجاتها إلى أنظمة وحلول رقمية قابلة للتشغيل والتطوير. من استمارة واحدة إلى منصة، ومن بيانات متفرقة إلى لوحة قيادة، أصبحت التقنية جزءاً من طريقة عمل المؤسسة.</p>
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
-<section class="block">
-  <div class="sec-head rv">
-    <div class="sec-no">01</div>
-    <div><div class="eyebrow">المنظومة بالأرقام</div><h2>حجم التشغيل في صورة واحدة</h2><p>مؤشرات مركّزة تعكس اتساع المنظومة وحالتها التشغيلية.</p></div>
-  </div>
-  <div class="panel rv d1">
-    <table>
-      <thead><tr><th>المؤشر</th><th>القيمة</th><th>الوزن</th></tr></thead>
-      <tbody>
-        <tr class="lead-row"><td>إجمالي الاستمارات</td><td class="n"><span class="num value">89</span></td><td class="n">100%</td></tr>
-        <tr><td>استمارات مفعّلة</td><td class="n"><span class="num">57</span></td><td class="n">64.0%</td></tr>
-        <tr><td>استمارات مؤرشفة</td><td class="n"><span class="num">25</span></td><td class="n">28.1%</td></tr>
-        <tr><td>استمارات مسودة</td><td class="n"><span class="num">7</span></td><td class="n">7.9%</td></tr>
-        <tr class="lead-row"><td>إجمالي التسجيلات</td><td class="n"><span class="num value">339,608</span></td><td class="n">—</td></tr>
-        <tr><td>تسجيلات الاستمارات المفعّلة</td><td class="n"><span class="num">301,063</span></td><td class="n">88.6%</td></tr>
-        <tr class="lead-row"><td>إجمالي التعديلات</td><td class="n"><span class="num value">1,998</span></td><td class="n">—</td></tr>
-      </tbody>
-    </table>
+<section class="block" id="summary">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="sec-no">01</div><div><div class="eyebrow">الملخص التنفيذي</div><h2>أربعة محاور تروي حجم الدور</h2><p>ما الذي بنته اللجنة، وما الذي غيّره، وكيف ظهر أثره في مختلف القطاعات.</p></div></div>
+    <div class="exec">
+      <div class="exec-card rv d1"><span class="lab">01 / VISION</span><h3>أولاً: الطموح والرؤية</h3><ul>
+        <li>منظومة تقنية مركزية تخدم المؤسسة بالكامل، لا لجنة واحدة.</li>
+        <li>توحيد البيانات ومصادر المعلومات في مرجع واحد قابل للمتابعة.</li>
+        <li>تحويل العمليات المتكررة إلى أنظمة رقمية بدل الإجراءات اليدوية.</li>
+        <li>دعم اللجان والقطاعات في تنفيذ أعمالها بأدوات جاهزة.</li>
+        <li>توفير لوحات ومؤشرات تُمكّن القيادة من المتابعة واتخاذ القرار.</li>
+        <li>بناء قدرات تقنية مستدامة داخل الفرق عبر التدريب ونقل المعرفة.</li>
+      </ul></div>
+      <div class="exec-card rv d2"><span class="lab">02 / DELIVERY</span><h3>ثانياً: ماذا أنجزنا؟</h3><ul>
+        <li>بناء منصات تسجيل وتطبيقات مخصصة للبرامج والفعاليات.</li>
+        <li>إنشاء ثماني لوحات قيادة للتحليل والمتابعة اللحظية.</li>
+        <li>أتمتة إدارة الطلبات والميزانيات وتوثيق القرارات.</li>
+        <li>تطوير أنظمة التسجيل والحضور وإدارة الفعاليات والتجارب الرقمية.</li>
+        <li>دعم اللجان المركزية والنوادي والجامعات والفرق الميدانية.</li>
+        <li>توثيق الحوكمة وإدارة المعرفة عبر اللوائح الرقمية.</li>
+        <li>تدريب الفرق على أدوات العمل الرقمي وبناء القدرات.</li>
+      </ul></div>
+      <div class="exec-card rv d3"><span class="lab">03 / NUMBERS</span><h3>ثالثاً: المنظومة بالأرقام</h3><ul>
+        <li><b>21</b> منتجاً رقمياً في حافظة اللجنة الحالية.</li>
+        <li><b>76</b> استمارة و<b>190,239</b> تسجيلاً في قاعدة البيانات الموحّدة.</li>
+        <li><b>8</b> لوحات قيادة و<b>48</b> استمارة مفعّلة.</li>
+        <li><b>8</b> قطاعات مؤسسية تستفيد من أدوات اللجنة.</li>
+        <li><b>1,448</b> عملية تعديل وتطوير على المنظومة.</li>
+        <li><b>1</b> مادة تدريبية من 13 درساً وامتحاناً نهائياً.</li>
+      </ul></div>
+      <div class="exec-card rv d4"><span class="lab">04 / IMPACT</span><h3>رابعاً: الأثر الذي صنعناه</h3><ul>
+        <li><b>مثبت:</b> بيانات مركزية، لوحات قيادة، أنظمة مفعّلة، وتعديلات مستمرة.</li>
+        <li><b>نوعي:</b> تسهيل عمل اللجان، وتقليل الجهد اليدوي، وتوحيد الإجراءات.</li>
+        <li><b>نوعي:</b> رؤية أوضح للقيادات وتنسيق أسرع بين الفرق.</li>
+        <li><b>مثبت:</b> أدوات تُستخدم فعلياً في التسجيل والمتابعة والفعاليات.</li>
+        <li><b>متوقع:</b> استمرار التوسع مع تفعيل الاستمارات الجاهزة.</li>
+      </ul></div>
+    </div>
+    <div class="kpis rv d4">
+      <div class="kpi"><span class="n">21</span><div class="t">منتجاً رقمياً</div><div class="s">حافظة اللجنة من المنصات والأنظمة والأدوات</div></div>
+      <div class="kpi"><span class="n">76</span><div class="t">استمارة موثقة</div><div class="s">بعد تنقية البيانات وإزالة التكرار</div></div>
+      <div class="kpi"><span class="n">190,239</span><div class="t">تسجيلاً في المنظومة</div><div class="s">بيانات متاحة للمتابعة والتحليل</div></div>
+      <div class="kpi"><span class="n">8</span><div class="t">لوحات قيادة</div><div class="s">من التسجيل إلى القرار والمتابعة اللحظية</div></div>
+    </div>
   </div>
 </section>
 
-</main>
-
-<section class="block tint">
+<section class="block tint" id="role">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">02</div>
-      <div><div class="eyebrow">حيث تتركز البيانات</div><h2>الاستمارات الأعلى أثراً</h2><p>ثمانية أدوات تحمل الثقل الأكبر من حجم التشغيل الموثّق.</p></div>
+    <div class="sec-head rv"><div class="sec-no">02</div><div><div class="eyebrow">إعادة تعريف الدور</div><h2>ثمانية أدوار، ومشروعات تشهد لكل دور</h2><p>اللجنة ليست «فريق استمارات» ولا «فريق داشبوردات»؛ هي المحرك التقني المركزي للمؤسسة.</p></div></div>
+    <div class="roles">
+      <div class="role rv d1"><span class="en">Digital Infrastructure</span><h4>البنية الرقمية</h4><p>بناء وإدارة البنية التحتية التي تستند إليها الأنظمة — تتجلى في <b>منصة كامب جذور</b> و<b>نظام الطلبات</b>.</p></div>
+      <div class="role rv d2"><span class="en">Systems Development</span><h4>تطوير الأنظمة</h4><p>تصميم تطبيقات تخدم احتياجاً محدداً — مثل <b>CAMP_ITUELM</b> و<b>نظام الميزانيات</b> و<b>حضور الأزهر</b>.</p></div>
+      <div class="role rv d3"><span class="en">Data Management</span><h4>إدارة البيانات</h4><p>تنظيم مصادر البيانات وتوحيدها — عبر <b>لوحة كوبو</b> و<b>قواعد التسكين والعضوية</b>.</p></div>
+      <div class="role rv d4"><span class="en">Process Automation</span><h4>أتمتة العمليات</h4><p>تحويل الإجراءات المتكررة إلى تدفق رقمي — في <b>RequestFlow</b> و<b>إدارة الطلبات والميزانيات</b>.</p></div>
+      <div class="role rv"><span class="en">Business Intelligence</span><h4>ذكاء الأعمال</h4><p>تحويل البيانات إلى مؤشرات تُقرأ — في <b>ثماني لوحات قيادة</b> أبرزها لوحتا الجذب والاستقبال.</p></div>
+      <div class="role rv d1"><span class="en">Digital Governance</span><h4>الحوكمة الرقمية</h4><p>دعم الإجراءات والصلاحيات والمرجعية — عبر <b>ITUELM_LAWS</b> و<b>اللائحة الرقمية لوحدة MEAL</b>.</p></div>
+      <div class="role rv d2"><span class="en">Capacity Building</span><h4>بناء القدرات</h4><p>نقل المعرفة للفرق — عبر <b>مادة تعلم جداول Google Sheets</b> من 13 درساً وامتحاناً.</p></div>
+      <div class="role rv d3"><span class="en">Technical Operations</span><h4>التشغيل والصيانة</h4><p>تطوير مستمر بعد الإطلاق — تعكسه <b>1,448</b> عملية تعديل على منظومة الاستمارات.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="block" id="reach">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="sec-no">03</div><div><div class="eyebrow">اتساع التأثير</div><h2>من لجنة مركزية إلى شريك تشغيلي لمختلف قطاعات المؤسسة</h2><p>جهات محددة وردت أدواتها في المشروعات — لكل جهة احتياج وتدخل ونتيجة.</p></div></div>
     <div class="panel rv d1">
       <table>
-        <thead><tr><th>الاستمارة</th><th>التسجيلات</th><th>الحصة</th><th>الثقل النسبي</th></tr></thead>
+        <thead><tr><th>الجهة</th><th>الاحتياج</th><th>تدخل لجنة IT</th><th>الأداة المطوّرة</th><th>القيمة المضافة</th></tr></thead>
         <tbody>
-          <tr class="lead-row"><td>استمارة المشاركات التطوعية</td><td class="n"><span class="num value">100,091</span></td><td class="n">29.5%</td><td><div class="bar"><span style="width:100%"></span></div></td></tr>
-          <tr><td>جذب متطوعين صناع الحياة مصر</td><td class="n"><span class="num">37,777</span></td><td class="n">11.1%</td><td><div class="bar"><span style="width:37.8%"></span></div></td></tr>
-          <tr><td>تسجيل أنشطة المتطوعين</td><td class="n"><span class="num">16,194</span></td><td class="n">4.8%</td><td><div class="bar"><span style="width:16.2%"></span></div></td></tr>
-          <tr><td>ضبط عضوية صناع الحياة 2025</td><td class="n"><span class="num">9,647</span></td><td class="n">2.8%</td><td><div class="bar"><span style="width:9.6%"></span></div></td></tr>
-          <tr><td>إستقبال متطوعين صناع الحياة مصر</td><td class="n"><span class="num">6,313</span></td><td class="n">1.9%</td><td><div class="bar"><span style="width:6.3%"></span></div></td></tr>
-          <tr><td>تسكين المتطوعين 2026</td><td class="n"><span class="num">4,862</span></td><td class="n">1.4%</td><td><div class="bar"><span style="width:4.9%"></span></div></td></tr>
-          <tr><td>ضبط عضوية متطوعي أسر صناع الحياة</td><td class="n"><span class="num">3,392</span></td><td class="n">1.0%</td><td><div class="bar"><span style="width:3.4%"></span></div></td></tr>
-          <tr><td>جذب متطوعي أسر صناع الحياة</td><td class="n"><span class="num">2,641</span></td><td class="n">0.8%</td><td><div class="bar"><span style="width:2.6%"></span></div></td></tr>
+          <tr><td>لجنة تقنية المعلومات المركزية</td><td>مرجعية تنظيمية وقناة طلبات منظمة</td><td>رقمنة اللائحة وأتمتة الطلبات</td><td>ITUELM_LAWS · RequestFlow</td><td>حكم منظم وطلبات موثقة</td></tr>
+          <tr><td>النوادي والجامعات</td><td>تسجيل ومتابعة برامجها ومشاركاتها</td><td>منصات تسجيل ولوحات متابعة</td><td>CAMP_ITUELM · كامب جذور · حضور الأزهر</td><td>رحلة رقمية موحدة عبر النوادي</td></tr>
+          <tr><td>المتطوعون والراغبون</td><td>وضوح بيانات الجذب والاستقبال والعضوية</td><td>لوحات تحليل وحصر لحظي</td><td>GAZB · ESTEQBAL · لوحة كوبو</td><td>رؤية فورية وقرارات مبنية على بيانات</td></tr>
+          <tr><td>الإدارة والعمليات</td><td>ضبط الميزانيات والطلبات والتقارير</td><td>نظام إدارة ولوحة تنفيذية</td><td>نظام الميزانيات · dashboard_final</td><td>سرعة المراجعة وشفافية التحركات</td></tr>
+          <tr><td>اللجنة الإعلامية</td><td>توحيد الهيكل ومتابعة الأداء</td><td>صفحة هيكل وتقرير متابعة</td><td>الهيكل المركزي للإعلام · تقرير الميديا</td><td>تنظيم العمل الإعلامي وتوحيد المرجع</td></tr>
+          <tr><td>وحدة المتابعة والتقييم (MEAL)</td><td>لائحة معتمدة ومرجعية حوكمة</td><td>إصدار رقمي تفاعلي للائحة</td><td>اللائحة الرقمية لوحدة MEAL</td><td>16 باباً و100 مادة قابلة للبحث</td></tr>
+          <tr><td>الفعاليات والبرامج</td><td>متابعة التسجيل والتحليل والتقييم</td><td>لوحات قيادة وتقارير مخصصة</td><td>First Step · إيزيس · تقرير الكامب</td><td>مؤشرات تدعم التخطيط والتقييم</td></tr>
+          <tr><td>الفرق التقنية</td><td>بناء مهارات العمل بالأدوات الرقمية</td><td>مادة تدريبية منظمة</td><td>تعلم Google Sheets</td><td>قدرة تقنية مستدامة داخل الفريق</td></tr>
         </tbody>
       </table>
     </div>
+
+    <div class="relmap rv d2">
+      <div class="relcore"><b>لجنة IT المركزية</b><span>المحرك التقني المشترك — بناء الأنظمة، إدارة البيانات، تمكين القطاعات</span></div>
+      <div class="rel-node"><b>النوادي والجامعات</b>منصات تسجيل ومتابعة البرامج</div>
+      <div class="rel-node"><b>المتطوعون</b>جذب واستقبال وعضوية</div>
+      <div class="rel-node"><b>الإدارة والعمليات</b>ميزانيات وطلبات وتقارير</div>
+      <div class="rel-node"><b>اللجنة الإعلامية</b>هيكل ومتابعة الأداء</div>
+      <div class="rel-node"><b>وحدة MEAL</b>حوكمة المتابعة والتقييم</div>
+      <div class="rel-node"><b>الفعاليات</b>تسجيل وتحليل اللحظة</div>
+      <div class="rel-node"><b>الفرق التقنية</b>تدريب وبناء قدرات</div>
+      <div class="rel-node"><b>لجنة IT</b>المرجعية والتشغيل</div>
+    </div>
+
+    <div class="sec-head rv" style="margin-top:44px"><div class="sec-no" style="font-size:2rem">✦</div><div><div class="eyebrow">التكامل المؤسسي</div><h2>مشروعات تخدم أكثر من جهة في آن واحد</h2><p>حين يخدم تدخل واحد قطاعات متعددة، تظهر اللجنة كنقطة ربط لا كمنفذ طلبات.</p></div></div>
+    <div class="shared">
+      <div class="sh rv d1"><h4>منظومة «كامب جذور»</h4><div class="who">لجنة IT · النوادي والجامعات · إدارة البرنامج · المتدربون</div><p>تسجيل موحد، متابعة حضور وقياس، ولوحة تحكم منفصلة — رحلة واحدة تربط المتدرب بالجامعة والإدارة في سجل واحد.</p></div>
+      <div class="sh rv d2"><h4>نظام الطلبات والميزانيات</h4><div class="who">الإدارة · اللجان المركزية · الجامعات · القطاعات</div><p>مظلة رقمية لمعالجة المعاملات المالية والتشغيلية مع سجل تحركات، بحيث يرى الطالب والمراجع نفس الحالة.</p></div>
+      <div class="sh rv d3"><h4>لوحة كوبو للتفعيلات والتسجيلات</h4><div class="who">المتطوعون · المسؤولون · لجنة IT</div><p>تحوّل بيانات التفعيلات والتسجيلات إلى حصر لحظي يستخدمه المسؤول ويستفيد منه المتطوع.</p></div>
+      <div class="sh rv d4"><h4>لوحات الفعاليات</h4><div class="who">المتطوعون · النوادي · الإدارة</div><p>First Step وإيزيس توفران تسجيلاً ومؤشرات قراءة للجمهور والتوزيع والطلب، تستخدمها الإدارة في التخطيط.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="block">
+<section class="block tint" id="portfolio">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">03</div>
-      <div><div class="eyebrow">اتساع التغطية</div><h2>خريطة المحاور التشغيلية</h2><p>المنظومة نفسها تخدم مختلف الملفات واللجان والفعاليات.</p></div>
+    <div class="sec-head rv"><div class="sec-no">04</div><div><div class="eyebrow">حافظة المشروعات</div><h2>21 منتجاً رقمياً في ثماني مجموعات استراتيجية</h2><p>كل مشروع معروض بوظيفته، والاحتياج الذي يعالجه، والجهات التي تخدمها، والقيمة التي يضيفها.</p></div></div>
+    <div class="pgrid rv d1">
+
+      <div class="group-label">الأنظمة والمنصات الرقمية</div>
+      <div class="pcard"><span class="pn">01</span><h4>CAMP_ITUELM — تسجيل برنامج مدار | كامب جذور</h4><p class="fn">منصة تسجيل إلكترونية تضبط المسارات واللجان والمهارات وحدود الاختيار.</p><dl><dt>الاحتياج</dt><dd>تنظيم تسجيل المشاركين وتوجيههم إلى المسار الأنسب.</dd><dt>المستفيدون</dt><dd>النوادي والجامعات، المتدربون، إدارة البرنامج.</dd><dt>القيمة</dt><dd>رحلة تسجيل موحدة تحل محل الاستمارات المنفصلة. تُنفّذ بواجهة ويب وGoogle Apps Script.</dd></dl><a href="https://github.com/kareemshair2/CAMP_ITUELM">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">02</span><h4>كامب جذور — المتابعة والتقييم المركزي</h4><p class="fn">لوحة تشغيلية متعددة الصفحات للحضور والقياس والتقييم والتاسكات وجودة البيانات.</p><dl><dt>الاحتياج</dt><dd>تحويل بيانات الكامب إلى متابعة وتقييم قابل للقراءة.</dd><dt>المستفيدون</dt><dd>إدارة الكامب، لجنة IT، النوادي.</dd><dt>القيمة</dt><dd>أداة قيادية تربط الحضور بالتقييم، مع ربط حي بجداول Google Sheets.</dd></dl><a href="https://github.com/lifemakersclubit-art/lifemakersclubit-art">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">03</span><h4>ITUELM_LAWS — اللائحة الرقمية</h4><p class="fn">واجهة رقمية للائحة لجنة تقنية المعلومات تتيح الوصول السريع إلى الأحكام والإجراءات.</p><dl><dt>الاحتياج</dt><dd>توحيد فهم اللائحة لدى المسؤولين وتقليل الاجتهاد.</dd><dt>المستفيدون</dt><dd>لجنة IT، المسؤولون، الفرق المعنية.</dd><dt>القيمة</dt><dd>مرجعية تنظيمية معتمدة قابلة للبحث والرجوع المباشر.</dd></dl><a href="https://github.com/lifemakersclubit-art/ITUELM_LAWS">المشروع ↗</a></div>
+
+      <div class="group-label">إدارة البيانات والتسجيل</div>
+      <div class="pcard"><span class="pn">04</span><h4>كوبو داشبورد التفعيلات والتسجيلات</h4><p class="fn">لوحة تتبع بيانات التفعيلات والتسجيلات المستمدة من KoBo.</p><dl><dt>الاحتياج</dt><dd>حصر بيانات المتطوعين بشكل لحظي ومنظم.</dd><dt>المستفيدون</dt><dd>المتطوعون، المسؤولون، لجنة IT.</dd><dt>القيمة</dt><dd>تحويل سجلات الاستمارات إلى رؤية تشغيلية بدل البحث اليدوي.</dd></dl><a href="https://github.com/kareemshair2/kobo-dashboard">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">05</span><h4>استمارة الإحالة الإلكترونية</h4><p class="fn">نموذج إحالة إلكتروني يعرض بياناته عبر خادم ويب ويستقبلها آلياً.</p><dl><dt>الاحتياج</dt><dd>قناة منظمة لاستقبال بيانات الإحالة بدل التشتت.</dd><dt>المستفيدون</dt><dd>الفرق المعنية بالاستقبال، لجنة IT.</dd><dt>القيمة</dt><dd>توحيد شكل البيانات وتقليل فقدان الطلبات.</dd></dl><a href="https://github.com/kareemshair2/kobo-referral-form">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">06</span><h4>حضور الأزهر</h4><p class="fn">صفحة ويب مخصصة لتسجيل ومتابعة الحضور.</p><dl><dt>الاحتياج</dt><dd>توثيق الحضور في سياق محدد بدل القوائم اليدوية.</dd><dt>المستفيدون</dt><dd>النوادي، المسؤولون عن البرنامج.</dd><dt>القيمة</dt><dd>سجل حضور قابل للمراجعة ويغذّي التقارير.</dd></dl><a href="https://github.com/lifemakersclubit-art/azhar-attendance">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">07</span><h4>لوحة استقبال المتطوعين — المنوفية</h4><p class="fn">واجهة تحليل لبيانات الاستقبال تعمل بطبقة Google Apps Script.</p><dl><dt>الاحتياج</dt><dd>فهم أعداد المستقبلين وتوزيعاتهم بدقة.</dd><dt>المستفيدون</dt><dd>النوادي، مسؤولو الاستقبال، الإدارة.</dd><dt>القيمة</dt><dd>تحويل بيانات الاستقبال إلى مؤشرات قابلة للمتابعة.</dd></dl><a href="https://github.com/kareemshair2/dashboard_ESTEQBAL_MENOUFIA">المشروع ↗</a></div>
+
+      <div class="group-label">ذكاء الأعمال ولوحات القيادة</div>
+      <div class="pcard"><span class="pn">08</span><h4>ITUELM_CAMP_DASHBOARD</h4><p class="fn">لوحة منفصلة لبيانات تسجيل الكامب تعرض التوزيعات والتقييم الذاتي ومهارات اللجان.</p><dl><dt>الاحتياج</dt><dd>قراءة الاحتياجات التدريبية وتوجيه المسارات.</dd><dt>المستفيدون</dt><dd>إدارة البرنامج، اللجان، المتدربون.</dd><dt>القيمة</dt><dd>قرار مبني على خصائص المشاركين لا على التقدير.</dd></dl><a href="https://github.com/lifemakersclubit-art/ITUELM_CAMP_DASHBOARD">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">09</span><h4>لوحة جذب المتطوعين — المنوفية</h4><p class="fn">سبع صفحات تحليلية و14 فلتراً حياً وبحث فوري وتصدير متعدد.</p><dl><dt>الاحتياج</dt><dd>فهم مصادر الجذب والتوزيعات الجغرافية والديموغرافية.</dd><dt>المستفيدون</dt><dd>مسؤولو الجذب، الإدارة، لجنة IT.</dd><dt>القيمة</dt><dd>لوحة قيادة تُستخدم في الاجتماعات والتقارير بدل جداول RAW.</dd></dl><a href="https://github.com/kareemshair2/dashboard_GAZB_MENOUFIA">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">10</span><h4>dashboard_final</h4><p class="fn">لوحة بيانات ختامية تعرض مؤشرات التشغيل في صفحة واحدة.</p><dl><dt>الاحتياج</dt><dd>الحصول على صورة مختصرة للحالة بدل تتبع ملفات متعددة.</dd><dt>المستفيدون</dt><dd>الإدارة والعمليات.</dd><dt>القيمة</dt><dd>نقطة مرجعية سريعة للمتابعة.</dd></dl><a href="https://github.com/kareemshair2/dashboard_final">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">11</span><h4>لوحة فعاليات First Step</h4><p class="fn">لوحة عربية تقيس سرعة التسجيل والإيقاع والجودة والجمهور لكل إيفنت.</p><dl><dt>الاحتياج</dt><dd>متابعة الإقبال والتوزيع الجغرافي لحظياً.</dd><dt>المستفيدون</dt><dd>النوادي، المتطوعون، الإدارة.</dd><dt>القيمة</dt><dd>مؤشرات تُستخدم أثناء الفعالية لا بعدها فقط، وتعمل دون اتصال.</dd></dl><a href="https://github.com/lifemakersclubit-art/first-step-events-dashboard">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">12</span><h4>لوحة مهرجان إيزيس 2026</h4><p class="fn">تحليل تسجيلات المهرجان وتوزيعاتها عبر مصدر بيانات واحد.</p><dl><dt>الاحتياج</dt><dd>قراءة الطلب على العروض والتوزيع الجغرافي.</dd><dt>المستفيدون</dt><dd>النوادي، الإدارة، الفرق المنفذة.</dd><dt>القيمة</dt><dd>رؤية تحليلية دون نسخ بيانات محلية.</dd></dl><a href="https://github.com/lifemakersclubit-art/ezaees-festival-2026">المشروع ↗</a></div>
+
+      <div class="group-label">الأتمتة والعمليات</div>
+      <div class="pcard"><span class="pn">13</span><h4>نظام إدارة الطلبات والميزانيات</h4><p class="fn">أربعة أنواع طلبات، لوحة مراجعة، إيميلات تلقائية، وسجل تحركات كامل.</p><dl><dt>الاحتياج</dt><dd>ضبط المعاملات المالية والتشغيلية وشفافية القرارات.</dd><dt>المستفيدون</dt><dd>الإدارة، اللجان المركزية، الجامعات، القطاعات.</dd><dt>القيمة</dt><dd>نقلة في سرعة المراجعة والربط بين الطالب والجهة المعتمدة.</dd></dl><a href="https://github.com/lifemakersclubit-art/budget-management-system">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">14</span><h4>RequestFlow</h4><p class="fn">فورم ويب ينشئ مستنداً في Google Drive ويسجّل الطلب في Google Sheets.</p><dl><dt>الاحتياج</dt><dd>توحيد طلبات الفرق وتوثيقها آلياً.</dd><dt>المستفيدون</dt><dd>الإدارة والفرق التنفيذية.</dd><dt>القيمة</dt><dd>تقليل فقدان الطلبات وربط كل طلب بمستند رسمي.</dd></dl><a href="https://github.com/kareemshair2/RequestFlow">المشروع ↗</a></div>
+
+      <div class="group-label">الحوكمة والتوثيق المؤسسي</div>
+      <div class="pcard"><span class="pn">15</span><h4>اللائحة الرقمية لوحدة MEAL</h4><p class="fn">16 باباً و100 مادة مع فهرس جانبي وبحث ذكي للتصفح والرجوع.</p><dl><dt>الاحتياج</dt><dd>مرجعية واضحة لوحدة المتابعة والتقييم والمساءلة والتعلم.</dd><dt>المستفيدون</dt><dd>وحدة MEAL، الإدارات المشمولة، المتدربون.</dd><dt>القيمة</dt><dd>تحويل الوثيقة التنظيمية إلى أداة عمل قابلة للاستخدام اليومي.</dd></dl><a href="https://github.com/kareemshair2/meal-unit-bylaws">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">16</span><h4>الهيكل المركزي للإعلام</h4><p class="fn">صفحة تعرض هيكل اللجنة الإعلامية في نوادي صناع الحياة بالجامعات.</p><dl><dt>الاحتياج</dt><dd>توحيد فهم الأدوار والهيكل التنظيمي للإعلام.</dd><dt>المستفيدون</dt><dd>اللجنة الإعلامية، الجامعات، الإدارة.</dd><dt>القيمة</dt><dd>مرجع بصري واحد بدل تعدد التصورات.</dd></dl><a href="https://github.com/kareemshair2/media-central-student-life-clubs-egypt">المشروع ↗</a></div>
+
+      <div class="group-label">المتابعة والتقييم وإدارة الأداء</div>
+      <div class="pcard"><span class="pn">17</span><h4>تقرير الكامب</h4><p class="fn">واجهة عرض مخصصة لتقارير برنامج الكامب.</p><dl><dt>الاحتياج</dt><dd>تقديم مخرجات البرنامج في صورة قابلة للعرض والمشاركة.</dd><dt>المستفيدون</dt><dd>إدارة البرنامج، الإدارة العليا.</dd><dt>القيمة</dt><dd>توحيد شكل التقرير وتقليل الجهد اليدوي في إعداده.</dd></dl><a href="https://github.com/kareemshair2/camp-report">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">18</span><h4>تقرير الميديا</h4><p class="fn">واجهة متابعة مخصصة لتقرير اللجنة الإعلامية.</p><dl><dt>الاحتياج</dt><dd>متابعة أداء اللجنة وعرضه بصورة منظمة.</dd><dt>المستفيدون</dt><dd>اللجنة الإعلامية، الإدارة.</dd><dt>القيمة</dt><dd>تحويل المتابعة من ملفات مبعثرة إلى تقرير واحد.</dd></dl><a href="https://github.com/kareemshair2/Media_unielm_report">المشروع ↗</a></div>
+
+      <div class="group-label">التدريب وبناء القدرات</div>
+      <div class="pcard"><span class="pn">19</span><h4>تعلم جداول Google Sheets</h4><p class="fn">مادة تدريبية من 13 درساً وامتحاناً نهائياً للفرق التقنية.</p><dl><dt>الاحتياج</dt><dd>تمكين الفرق من استخدام أدوات البيانات بأنفسهم.</dd><dt>المستفيدون</dt><dd>الفرق التقنية، اللجان، المتطوعون.</dd><dt>القيمة</dt><dd>نقل المعرفة داخل المؤسسة بدل الاعتماد على فرد واحد.</dd></dl><a href="https://github.com/kareemshair2/Google_Sheets_LearningIT">المشروع ↗</a></div>
+
+      <div class="group-label">الفعاليات والتجارب الرقمية</div>
+      <div class="pcard"><span class="pn">20</span><h4>ITUELM — The Last Dance</h4><p class="fn">واجهة احتفائية تفاعلية للجنة IT بحركات بصرية وجزيئات متحركة.</p><dl><dt>الاحتياج</dt><dd>تجربة رقمية تعبّر عن هوية اللجنة ومرحلتها.</dd><dt>المستفيدون</dt><dd>لجنة IT، الفرق، المتطوعون.</dd><dt>القيمة</dt><dd>تحويل الهوية التنظيمية إلى تجربة يعيشها المتطوع.</dd></dl><a href="https://github.com/kareemshair2/ITUELM_THE_LAST_DANCE">المشروع ↗</a></div>
+      <div class="pcard"><span class="pn">21</span><h4>مفاجآت عيد ميلاد المتطوعين</h4><p class="fn">تجارب احتفائية رقمية لأعياد ميلاد المتطوعين.</p><dl><dt>الاحتياج</dt><dd>تجربة إنسانية رقمية تربط المتطوع بالكيان.</dd><dt>المستفيدون</dt><dd>المتطوعون والنوادي.</dd><dt>القيمة</dt><dd>استخدام التقنية في بناء الانتماء لا فقط في الإجراءات.</dd></dl><a href="https://github.com/kareemshair2/birthday-ahmed-tarek">المشروع ↗</a></div>
+
     </div>
-    <div class="grid">
-      <div class="card g7 rv d1"><span class="fig">100,091 · 488 · 287 · 223 · 85</span><h3>المشاركات اليومية</h3><p>العمود الفقري للتوثيق: المشاركات التطوعية، تسجيلات المشاركة، المشاركات الجامعية، وطلبات المتطوعين.</p></div>
-      <div class="card g5 rv d2"><span class="fig">37,777 · 6,313 · 2,641 · 942</span><h3>الجذب والاستقبال</h3><p>رحلة متكاملة من الرغبة في التطوع حتى الاستقبال، مع حصر أدوية صيدلية صناع الحياة.</p></div>
-      <div class="card g4 rv d3"><span class="fig">4,862 · 9,647 · 3,392 · 894</span><h3>الضبط والتسكين</h3><p>عضوية مضبوطة، وساعات وأنشطة مُسكّنة عبر أكثر من سيزون.</p></div>
-      <div class="card g4 rv d4"><span class="fig">335 · 162 · 161 · 112 · 65</span><h3>الفعاليات</h3><p>First Step في المحافظات، ومهرجان إيزيس 2026، واليوم العالمي لذوي الإعاقة.</p></div>
-      <div class="card g4 rv d5"><span class="fig">694 · 475 · 477 · 243</span><h3>التدريب والتنمية</h3><p>حضور التدريبات، «مدار | كامب جذور»، فيدباك لجنة التنمية، وحملة «همّة».</p></div>
-      <div class="card g6 rv"><span class="fig">1,224 · 314 · 287</span><h3>الدعم والخدمات</h3><p>شهادات التطوع وخطابات التوصية، استمارة الطلبات والمشاكل، واستقبال الحالات.</p></div>
-      <div class="card g6 rv d1"><span class="fig">305 · 73 · 5 · 4</span><h3>الشراكات والإدارة</h3><p>استبيان الشراكات، المنح والشراكات، تقارير الجامعات، ومقابلات CMT.</p></div>
+  </div>
+</section>
+
+<section class="block" id="journey">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="sec-no">05</div><div><div class="eyebrow">كيف تطورت اللجنة؟</div><h2>ست محطات رصدناها في أعمالها</h2><p>المراحل مستخرجة من المشروعات نفسها، دون تواريخ أو أحداث مُفتعلة.</p></div></div>
+    <div class="timeline">
+      <div class="tl rv d1"><b>من تنفيذ الطلبات إلى فهم الاحتياج</b><span>طلبات تقنية مُنظّمة في RequestFlow ولائحة رقمية في ITUELM_LAWS — تحوّل من الاستجابة إلى التقنين.</span></div>
+      <div class="tl rv d2"><b>من استمارات منفصلة إلى منصات مترابطة</b><span>تسجيل الكامب مرتبط بلوحة متابعة منفصلة، بدل أدوات لا تتحدث مع بعضها.</span></div>
+      <div class="tl rv d3"><b>من جمع البيانات إلى تحليلها</b><span>لوحة كوبو ولوحة الجذب تحوّلان السجلات إلى توزيعات ومؤشرات قابلة للقراءة.</span></div>
+      <div class="tl rv d4"><b>من التقارير اليدوية إلى لوحات القيادة</b><span>تقارير الميديا والكامب تطورت إلى لوحات First Step وإيزيس التي تُقرأ أثناء الفعالية.</span></div>
+      <div class="tl rv"><b>من الحلول الفردية إلى الأدوات المشتركة</b><span>نظام الميزانيات واللائحة الرقمية لوحدة MEAL يخدمان جهات متعددة من مصدر واحد.</span></div>
+      <div class="tl rv d1"><b>من الدعم التقني إلى التمكين المؤسسي</b><span>مادة تدريب Google Sheets تنقل القدرة إلى الفرق نفسها بدل احتكارها لدى اللجنة.</span></div>
     </div>
   </div>
 </section>
 
 <section class="block tint">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">04</div>
-      <div><div class="eyebrow">قراءات تنفيذية</div><h2>مؤشرات تستحق التوقف</h2><p>أرقام تكشف طبيعة العمل داخل المنظومة أكثر من عدد مهامها.</p></div>
-    </div>
-    <div class="signals">
-      <div class="signal rv d1"><span class="n">100,091</span><h4>استمارة واحدة، ربع البيانات</h4><p>المشاركات التطوعية وحدها تحمل 29.5% من إجمالي التسجيلات.</p></div>
-      <div class="signal rv d2"><span class="n">106</span><h4>الأكثر حركة</h4><p>تسكين المتطوعين 2026 يتصدر التعديلات — أداة تتطور أثناء التشغيل.</p></div>
-      <div class="signal rv d3"><span class="n">30%</span><h4>بانتظار التفعيل</h4><p>27 استمارة من 89 لم تستقبل تسجيلات بعد.</p></div>
-      <div class="signal rv d4"><span class="n">≈ 22</span><h4>تعديل لكل استمارة</h4><p>صيانة وتطوير مستمران بعد الإطلاق، لا إنشاء لمرة واحدة.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="block">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">05</div>
-      <div><div class="eyebrow">الأثر الرقمي الممتد</div><h2>29 مشروعاً في خدمة صناع الحياة</h2><p>أنظمة ولوحات واستمارات ومنصات من الحسابين المركزيين، عبر اللجان والمحافظات.</p></div>
-    </div>
-        <div class="projects rv d1">
-
-      <div class="proj"><span class="idx">01</span><h4>CAMP_ITUELM — تسجيل برنامج مدار | كامب جذور</h4><p>نظام تسجيل إلكتروني بواجهة ويب وGoogle Apps Script يضبط المسارات واللجان والمهارات وحدود الاختيار.</p><a href="https://github.com/kareemshair2/CAMP_ITUELM" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">02</span><h4>كوبو داشبورد التفعيلات والتسجيلات</h4><p>لوحة تتبع تفعيلات المتطوعين والتسجيلات، مبنية على HTML وApps Script لقراءة بيانات KoBo.</p><a href="https://github.com/kareemshair2/kobo-dashboard" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">03</span><h4>ITUELM — The Last Dance</h4><p>واجهة احتفائية تفاعلية للجنة IT تجمع حركات بصرية وجزيئات متحركة داخل صفحة ويب واحدة.</p><a href="https://github.com/kareemshair2/ITUELM_THE_LAST_DANCE" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">04</span><h4>لوحة جذب المتطوعين — المنوفية</h4><p>سبع صفحات تحليلية، 14 فلتراً حياً، بحث فوري، وتصدير CSV وExcel وPNG وPDF.</p><a href="https://github.com/kareemshair2/dashboard_GAZB_MENOUFIA" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">05</span><h4>لوحة استقبال المتطوعين — المنوفية</h4><p>واجهة تحليل لبيانات الاستقبال مبنية بـ HTML وطبقة Google Apps Script.</p><a href="https://github.com/kareemshair2/dashboard_ESTEQBAL_MENOUFIA" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">06</span><h4>dashboard_final</h4><p>لوحة بيانات ختامية مخصصة لعرض مؤشرات التشغيل في صفحة واحدة.</p><a href="https://github.com/kareemshair2/dashboard_final" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">07</span><h4>استمارة الإحالة</h4><p>نموذج إحالة إلكتروني بواجهة ويب وخادم Python لعرض الاستمارة واستقبال البيانات.</p><a href="https://github.com/kareemshair2/kobo-referral-form" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">08</span><h4>نظام «صحتك» للاستمارات الطبية</h4><p>أدوية القوافل، التحويلات، التعاقدات، المساعدات، حصر الأدوية ونتائج القوافل في منظومة واحدة.</p><a href="https://github.com/kareemshair2/sehatak-health-forms" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">09</span><h4>الملف الصحي — المنوفية</h4><p>نظام إلكتروني متكامل للاستمارات الطبية وقوافل صناع الحياة بالمنوفية.</p><a href="https://github.com/kareemshair2/-------" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">10</span><h4>RequestFlow</h4><p>فورم ويب ينشئ مستنداً في Google Drive ويسجّل الطلب في Google Sheets، مع قوالب للشراء والإيصالات.</p><a href="https://github.com/kareemshair2/RequestFlow" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">11</span><h4>عمليات قوافل «صحتنا»</h4><p>صفحة تشغيلية لمتابعة عمل القوافل الطبية والميدانية.</p><a href="https://github.com/kareemshair2/SEHTNA_OPERATIONS_CONVOYS" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">12</span><h4>تطبيق جمع التبرعات</h4><p>تسجيل تبرعات متطوعي المنوفية، رفع الإيصالات على Drive، وحفظ البيانات في Sheets.</p><a href="https://github.com/kareemshair2/donation-app" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">13</span><h4>اللائحة الرقمية لوحدة MEAL</h4><p>16 باباً و100 مادة، مع فهرس جانبي وبحث ذكي، لوحدة المتابعة والتقييم والمساءلة والتعلم المؤسسي.</p><a href="https://github.com/kareemshair2/meal-unit-bylaws" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">14</span><h4>الهيكل المركزي للإعلام</h4><p>صفحة تعرض هيكل اللجنة الإعلامية في نوادي صناع الحياة بالجامعات المصرية.</p><a href="https://github.com/kareemshair2/media-central-student-life-clubs-egypt" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">15</span><h4>تقرير الميديا</h4><p>واجهة مخصصة لتقرير متابعة اللجنة الإعلامية.</p><a href="https://github.com/kareemshair2/Media_unielm_report" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">16</span><h4>تقرير الكامب</h4><p>واجهة عرض متعلقة بتقارير برنامج الكامب.</p><a href="https://github.com/kareemshair2/camp-report" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">17</span><h4>تعلم جداول Google Sheets</h4><p>مادة تدريبية من 13 درساً وامتحاناً نهائياً للفرق التقنية.</p><a href="https://github.com/kareemshair2/Google_Sheets_LearningIT" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">18</span><h4>مفاجآت عيد ميلاد المتطوعين</h4><p>تجارب احتفائية رقمية لأعياد ميلاد المتطوعين داخل نوادي صناع الحياة.</p><a href="https://github.com/kareemshair2/birthday-ahmed-tarek" target="_blank" rel="noopener">المشروع ↗</a></div>
-
-      <div class="proj"><span class="idx">19</span><h4>كامب جذور — المتابعة والتقييم المركزي</h4><p>لوحة تنفيذية متعددة الصفحات للحضور والقياس والتقييم والتاسكات وجودة البيانات، مع ربط حي بجداول Google Sheets.</p><a href="https://github.com/lifemakersclubit-art/lifemakersclubit-art" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">20</span><h4>لوحة تحكم كامب جذور</h4><p>لوحة منفصلة لبيانات التسجيل تعرض التوزيعات والتقييم الذاتي ومهارات اللجان والاحتياجات التدريبية.</p><a href="https://github.com/lifemakersclubit-art/ITUELM_CAMP_DASHBOARD" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">21</span><h4>ITUELM_LAWS</h4><p>واجهة رقمية للائحة لجنة تقنية المعلومات تتيح الوصول السريع إلى الأحكام والإجراءات المعتمدة.</p><a href="https://github.com/lifemakersclubit-art/ITUELM_LAWS" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">22</span><h4>إدارة الطلبات والميزانيات</h4><p>أربعة أنواع طلبات، لوحة تحكم، إيميلات تلقائية، وسجل كامل للتحركات وقرارات المراجعة.</p><a href="https://github.com/lifemakersclubit-art/budget-management-system" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">23</span><h4>لوحة فعاليات First Step</h4><p>لوحة قيادة عربية تقيس سرعة التسجيل والإيقاع والجودة والجمهور لكل إيفنت، وتعمل دون اتصال.</p><a href="https://github.com/lifemakersclubit-art/first-step-events-dashboard" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">24</span><h4>لوحة مهرجان إيزيس 2026</h4><p>تحليل تسجيلات المهرجان، تغذّيها Google Apps Script من Google Sheets دون نسخ بيانات محلية.</p><a href="https://github.com/lifemakersclubit-art/ezaees-festival-2026" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">25</span><h4>استمارة المساعدات الطبية</h4><p>استمارة تسجيل المساعدات الطبية لجمعية صناع الحياة.</p><a href="https://github.com/lifemakersclubit-art/medical-aid-form" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">26</span><h4>sehtnamlm1</h4><p>النسخة الأولى لاستمارة تسجيل المساعدات الطبية.</p><a href="https://github.com/lifemakersclubit-art/sehtnamlm1" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">27</span><h4>sehtnamlm2</h4><p>نسخة مطورة من استمارة تسجيل المساعدات الطبية.</p><a href="https://github.com/lifemakersclubit-art/sehtnamlm2" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">28</span><h4>sehtnamlm3</h4><p>نسخة محدثة من استمارة تسجيل المساعدات الطبية.</p><a href="https://github.com/lifemakersclubit-art/sehtnamlm3" target="_blank" rel="noopener">المشروع ↗</a></div>
-      <div class="proj"><span class="idx">29</span><h4>حضور الأزهر</h4><p>صفحة ويب مخصصة لمتابعة الحضور في الأزهر.</p><a href="https://github.com/lifemakersclubit-art/azhar-attendance" target="_blank" rel="noopener">المشروع ↗</a></div>
+    <div class="sec-head rv"><div class="sec-no">06</div><div><div class="eyebrow">الأرقام كقصص تأثير</div><h2>ماذا تعني هذه الأرقام فعلياً؟</h2><p>كل رقم مقرون بالدلالة التي يستحقها، لا كعدد معزول.</p></div></div>
+    <div class="stories">
+      <div class="story rv d1"><span class="n">21</span><h4>تنوع الاحتياجات</h4><p>منتجاً رقمياً يعني أن اللجنة استجابت لمجموعة واسعة من الحاجات: تسجيل، تحليل، أتمتة، حوكمة، تدريب، وتجربة متطوع.</p></div>
+      <div class="story rv d2"><span class="n">76</span><h4>بيانات في مكان واحد</h4><p>استمارة بعد تنقية البيانات وإزالة التكرار — أساس قاعدة بيانات مركزية قابلة للمتابعة.</p></div>
+      <div class="story rv d3"><span class="n">190,239</span><h4>معلومة متاحة للإدارة</h4><p>تسجيلاً موثقاً في المنظومة: حجم المعرفة التي انتقلت من أفراد وملفات إلى سجل مؤسسي.</p></div>
+      <div class="story rv d4"><span class="n">8</span><h4>من التسجيل إلى القرار</h4><p>لوحات قيادة تعني أن البيانات لم تعد تُجمع فقط، بل تُستخدم في المتابعة والتخطيط والتقييم.</p></div>
+      <div class="story rv"><span class="n">1,448</span><h4>تطوير مستمر</h4><p>عملية تعديل تعكس صيانة الأدوات وتطويرها بعد الإطلاق، لا إنشائها لمرة واحدة.</p></div>
+      <div class="story rv d1"><span class="n">8</span><h4>اتساع دائرة التأثير</h4><p>قطاعات مؤسسية تستخدم أدوات اللجنة مباشرة — من النوادي إلى الإدارة ووحدة المتابعة والتقييم.</p></div>
     </div>
   </div>
 </section>
 
-<section class="block summary">
+<section class="block closing" id="end">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div class="sec-no">06</div>
-      <div><div class="eyebrow">الخلاصة التنفيذية</div><h2>ما الذي تقوله هذه الأرقام عن المنظومة؟</h2><p>قراءة في الدور الحقيقي للتحول الرقمي داخل المؤسسة.</p></div>
-    </div>
-    <p class="lede rv d1">لم تكن الاستمارات أدوات لجمع بيانات منفصلة، بل <b>طبقة تشغيل واحدة</b> امتدت عبر الجذب والاستقبال، والضبط والتسكين، والتدريب والأنشطة، والفعاليات والدعم، والشراكات والإدارة. ومع <b>89 استمارة</b> و<b>339,608 تسجيل</b> و<b>1,998 تعديل</b>، تحوّلت المعرفة المؤسسية من أفراد وملفات متفرقة إلى قاعدة بيانات مركزية قابلة للقياس والمتابعة.</p>
+    <div class="sec-head rv"><div class="sec-no">07</div><div><div class="eyebrow">الخلاصة الاستراتيجية</div><h2>لماذا أصبحت لجنة IT عنصراً مهماً في قدرة المؤسسة على العمل والتوسع؟</h2><p>قراءة أخيرة تتجاوز عدد الأكواد والاستمارات.</p></div></div>
+    <p class="lede rv d1">قيمة اللجنة لا تُقاس بعدد الأدوات التي أنشأتها، بل بقدرتها على <b>تمكين اللجان</b> من تنفيذ أعمالها، و<b>بناء أنظمة تستمر وتتطور</b>، و<b>ربط البيانات بالعمليات</b>، و<b>تسهيل وصول المعلومات إلى القيادات</b>، و<b>بناء ذاكرة رقمية للمؤسسة</b>. ما بدأ كدعم تقني تحوّل إلى بنية تُخطّط عليها المؤسسة وتتوسع عليها.</p>
     <div class="outcomes rv d2">
-      <div class="outcome"><h4>رؤية موحّدة</h4><p>مصدر واحد للبيانات يغني عن تعدد المصادر والاجتهادات الفردية.</p></div>
-      <div class="outcome"><h4>توثيق مؤتمت</h4><p>تقليل الجهد اليدوي وربط الأنشطة والساعات والعضوية في سجل واحد.</p></div>
-      <div class="outcome"><h4>استمرارية وقابلية للتوسع</h4><p>أدوات تُصان وتُطوَّر أثناء التشغيل، وتخدم اللجان والجامعات معاً.</p></div>
+      <div class="outcome"><h4>تمكين لا إحلال</h4><p>أدوات تُستخدم داخل اللجان والفرق، لا تقنية تُقدَّم كبديل عنها.</p></div>
+      <div class="outcome"><h4>استمرارية قابلة للقياس</h4><p>منصات تُصان وتُحدَّث، ولواحق تُبنى فوقها بدل إعادة البناء.</p></div>
+      <div class="outcome"><h4>قاعدة للتوسع</h4><p>نماذج قابلة للتعميم على نوادٍ وفعاليات ولجان جديدة.</p></div>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div><strong>المنظومة الرقمية الموحّدة</strong> — تقرير مجلس الإدارة</div>
-    <div>نحو منظمة رقمية ذكية قادرة على الاستمرار وقياس الأثر</div>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <div><strong>لجنة IT المركزية</strong> — تقرير الأثر المؤسسي</div>
+  <div>من بناء الأدوات إلى تشغيل المنظومة الرقمية للمؤسسة</div>
+</div></footer>
 
 </body>
 </html>
