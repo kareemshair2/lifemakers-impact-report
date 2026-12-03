@@ -181,10 +181,10 @@ footer strong{color:#fff}
 /* LIFECYCLE */
 .life{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
 .life-node{background:#fff;border:1px solid var(--line);border-inline-start:3px solid var(--orange);padding:13px 15px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
-.life-node .idx{order:3;margin-inline-start:auto;font-family:var(--num);font-size:.72rem;color:var(--orange);font-weight:700;direction:ltr}
-.life-node b{order:1;color:var(--blue);font-size:.88rem;margin:0}
-.life-node em{order:2;font-style:normal;font-family:var(--num);font-size:.72rem;color:var(--muted);direction:ltr;margin:0}
-.life-node span{order:4;flex:0 0 100%;font-size:.8rem;color:#3b5568;line-height:1.7;margin-top:4px}
+.life-node .idx{order:3;flex:0 0 auto;margin-inline-start:auto;font-family:var(--num);font-size:.72rem;color:var(--orange);font-weight:700;direction:ltr}
+.life-node b{order:1;flex:0 0 auto;color:var(--blue);font-size:.88rem;margin:0}
+.life-node em{order:2;flex:0 0 auto;font-style:normal;font-family:var(--num);font-size:.72rem;color:var(--muted);direction:ltr;margin:0}
+.life-node span:last-child{order:4;flex:0 0 100%;font-size:.8rem;color:#3b5568;line-height:1.7;margin-top:4px}
 
 /* DIRECTIONS */
 .dirs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
