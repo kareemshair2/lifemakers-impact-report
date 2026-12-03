@@ -124,7 +124,7 @@ tbody td:first-child{font-weight:700;color:var(--blue)}
 .tl span{font-size:.86rem;color:#3b5568;display:block;margin-top:4px}
 
 /* STORIES */
-.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .story{background:var(--blue);color:#fff;padding:24px;border-bottom:3px solid var(--orange)}
 .story:nth-child(even){background:var(--deep)}
 .story .n{font-family:var(--num);font-size:2.1rem;font-weight:800;color:var(--orange);line-height:1}
@@ -175,7 +175,7 @@ footer strong{color:#fff}
 .chain-step .n{font-family:var(--num);font-size:.72rem;color:var(--orange);font-weight:700;direction:ltr}
 .chain-step b{display:block;font-size:.88rem;color:var(--blue);margin:3px 0 4px}
 .chain-step span{font-size:.78rem;color:var(--muted);line-height:1.7;display:block}
-.chain-step::after{content:"";position:absolute;top:50%;inset-inline-end:-15px;width:9px;height:9px;border-left:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:translateY(-50%) rotate(45deg);z-index:2}
+.chain-step::after{content:"";position:absolute;top:50%;inset-inline-end:-17px;transform:translateY(-50%);width:0;height:0;border-block:6px solid transparent;border-inline-start:9px solid var(--orange);z-index:2}
 .chain-step:last-child::after{display:none}
 
 /* LIFECYCLE */
@@ -204,7 +204,7 @@ footer strong{color:#fff}
 .pm.core b{color:var(--orange)}
 .pm span{font-size:.79rem;color:var(--muted);line-height:1.7;display:block}
 .pm.core span{color:rgba(255,255,255,.8)}
-.pm-arrow{width:14px;height:14px;border-left:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(45deg);justify-self:center}
+.pm-arrow{width:0;height:0;border-block:6px solid transparent;border-inline-start:9px solid var(--orange);justify-self:center}
 .note{background:rgba(251,174,66,.12);border:1px solid rgba(251,174,66,.45);padding:16px 20px;font-size:.85rem;color:#5c4a22;margin-top:18px}
 .note b{color:#8a5a00}
 
@@ -222,7 +222,7 @@ footer strong{color:#fff}
  .chain{grid-template-columns:repeat(2,1fr)}
  .dirs{grid-template-columns:1fr}
  .portal-map{grid-template-columns:1fr}
- .pm-arrow{transform:rotate(-45deg);margin-block:4px}
+ .pm-arrow{border-block:0;border-inline-start:0;border-top:9px solid var(--orange);border-inline:7px solid transparent;margin-block:4px}
 }
 @media(max-width:620px){
  .roles,.relmap,.kpis,.stories{grid-template-columns:1fr}
